@@ -1,0 +1,208 @@
+You said:
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Drill Simulator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+            text-align: center;
+        }
+        .container {
+            width: 80%;
+            max-width: 800px;
+            padding: 20px;
+            background-color: #fff;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+        #avatar-container {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 20px;
+        }
+        #avatar {
+            width: 100%;
+            height: 100%;
+            background-image: url('avatar_neutral.png'); /* Default image */
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            transition: background-image 0.2s ease-in-out;
+        }
+        #script-text {
+            font-size: 1.2em;
+            min-height: 50px;
+            margin-bottom: 20px;
+        }
+        #interaction-area {
+            margin-top: 20px;
+        }
+        .option {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+            border: 1px solid #ddd;
+            background-color: #f9f9f9;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .option:hover {
+            background-color: #e9e9e9;
+        }
+        .option.correct {
+            background-color: #d4edda;
+            border-color: #c3e6cb;
+        }
+        .option.incorrect {
+            background-color: #f8d7da;
+            border-color: #f5c6cb;
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="avatar-container">
+        <div id="avatar"></div>
+    </div>
+    <div id="script-text"></div>
+    <div id="interaction-area"></div>
+</div>
+
+<script>
+    const avatarElement = document.getElementById('avatar');
+    const scriptTextElement = document.getElementById('script-text');
+    const interactionArea = document.getElementById('interaction-area');
+
+    const avatarImages = {
+        neutral: 'avatar_neutral.png',
+        speaking: 'avatar_speaking.png'
+    };
+
+    const drillScript = [
+        {
+            text: "Welcome to the fire drill simulation. My name is Alex, and I will be your guide.",
+            nextDelay: 3000
+        },
+        {
+            text: "Let's begin with your first test.",
+            nextDelay: 2000
+        },
+        {
+            text: "What should you do first when you hear the fire alarm?",
+            options: [
+                { text: "Hide under your desk", correct: false, feedback: "Hiding is not safe. You need to evacuate immediately." },
+                { text: "Proceed to the nearest fire exit", correct: true, feedback: "That's correct. Your first priority is to evacuate." },
+                { text: "Use the elevator", correct: false, feedback: "Never use an elevator during a fire. It could shut down." }
+            ]
+        },
+        {
+            text: "Great job! This concludes the first part of your training.",
+            nextDelay: 4000
+        },
+        {
+            text: "Thank you for participating.",
+            nextDelay: 2000
+        }
+    ];
+
+    let currentStep = 0;
+
+    function speakText(text) {
+        const utterance = new SpeechSynthesisUtterance(text);
+        
+        utterance.onstart = () => {
+            avatarElement.style.backgroundImage = url(${avatarImages.speaking});
+        };
+        
+        utterance.onend = () => {
+            avatarElement.style.backgroundImage = url(${avatarImages.neutral});
+        };
+        
+        speechSynthesis.speak(utterance);
+    }
+
+    function runDrill(step = 0) {
+        if (step >= drillScript.length) {
+            scriptTextElement.textContent = "Drill complete. Well done!";
+            return;
+        }
+
+        currentStep = step;
+        const currentDrillStep = drillScript[step];
+
+        // Reset interaction area
+        interactionArea.innerHTML = '';
+
+        // Update text on screen
+        scriptTextElement.textContent = currentDrillStep.text;
+        
+        // Speak the text
+        speakText(currentDrillStep.text);
+
+        // Handle interactive questions or move to next step automatically
+        if (currentDrillStep.options) {
+            currentDrillStep.options.forEach(option => {
+                const button = document.createElement('button');
+                button.textContent = option.text;
+                button.classList.add('option');
+                button.onclick = () => handleAnswer(option);
+                interactionArea.appendChild(button);
+            });
+        } else {
+            // Wait for audio to finish speaking, then delay for a clean transition
+            setTimeout(() => {
+                const checkSpeechInterval = setInterval(() => {
+                    if (!speechSynthesis.speaking) {
+                        clearInterval(checkSpeechInterval);
+                        setTimeout(() => runDrill(currentStep + 1), currentDrillStep.nextDelay);
+                    }
+                }, 100);
+            }, 500);
+        }
+    }
+
+    function handleAnswer(option) {
+        const options = interactionArea.querySelectorAll('.option');
+        options.forEach(btn => {
+            btn.disabled = true; // Disable all buttons
+            if (btn.textContent === option.text) {
+                btn.classList.add(option.correct ? 'correct' : 'incorrect');
+            }
+        });
+
+        // Provide feedback and move to the next step
+        const feedbackText = option.correct ? "Correct!" : option.feedback;
+        speakText(feedbackText);
+
+        setTimeout(() => {
+            const checkSpeechInterval = setInterval(() => {
+                if (!speechSynthesis.speaking) {
+                    clearInterval(checkSpeechInterval);
+                    runDrill(currentStep + 1);
+                }
+            }, 100);
+        }, 1000);
+    }
+
+    // Start the drill
+    runDrill();
+</script>
+
+</body>
+</html>

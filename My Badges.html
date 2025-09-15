@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Badges</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #eef2f3;
+      padding: 20px;
+      text-align: center;
+    }
+    .badge-container {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      max-width: 600px;
+      margin: auto;
+    }
+    .gold { color: goldenrod; font-size: 22px; font-weight: bold; }
+    .silver { color: silver; font-size: 22px; font-weight: bold; }
+    .none { color: gray; font-size: 22px; font-weight: bold; }
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      background: #2196F3;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #1976D2;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎖 My Badges 🎖</h1>
+  <div class="badge-container">
+    <p id="message"></p>
+    <p id="badge"></p>
+    <button onclick="goBack()">Take Another Quiz</button>
+  </div>
+
+  <script>
+    const score = parseFloat(localStorage.getItem("lastScore"));
+    const level = localStorage.getItem("lastLevel");
+    const messageEl = document.getElementById("message");
+    const badgeEl = document.getElementById("badge");
+
+    if (!score) {
+      messageEl.innerText = "No quiz taken yet!";
+      badgeEl.innerText = "";
+    } else {
+      messageEl.innerText = `You completed the ${level} quiz with a score of ${score}%!`;
+
+      if (score >= 85) {
+        badgeEl.innerHTML = "🏆 <span class='gold'>Gold Badge</span> – Congratulations!";
+      } else if (score >= 65) {
+        badgeEl.innerHTML = "🥈 <span class='silver'>Silver Badge</span> – Good Job!";
+      } else {
+        badgeEl.innerHTML = "🙂 <span class='none'>Better Luck Next Time!</span>";
+      }
+    }
+
+    function goBack() {
+      window.location.href = "Quizzes.html";
+    }
+  </script>
+</body>
+</html>
+

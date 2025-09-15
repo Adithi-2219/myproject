@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Disaster Safety LMS</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* ====== Global Reset ====== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background-color: #f4f6f9;
+      color: #333;
+      display: flex;
+      min-height: 100vh;
+      flex-direction: column;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* ====== Header ====== */
+    header {
+      background: linear-gradient(135deg, #4a90e2, #0073e6);
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    header .logo {
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    header .profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    header .profile img {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+    }
+
+    /* ====== Container ====== */
+    .container {
+      display: flex;
+      flex: 1;
+    }
+
+    /* ====== Sidebar ====== */
+    nav {
+      width: 220px;
+      background: #2c3e50;
+      color: #ecf0f1;
+      padding: 20px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-height: 100%;
+    }
+
+    nav a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 20px;
+      margin: 5px 10px;
+      text-decoration: none;
+      color: #ecf0f1;
+      border-radius: 6px;
+      font-weight: 500;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    nav a i {
+      width: 20px;
+      text-align: center;
+    }
+
+    nav a:hover {
+      background: #3498db;
+      transform: translateX(5px);
+    }
+
+    /* ====== Main Content ====== */
+    main {
+      flex: 1;
+      padding: 30px;
+      background: #f4f6f9;
+      overflow-y: auto;
+      position: relative;
+    }
+
+    main h2 {
+      margin-bottom: 20px;
+      color: #0073e6;
+    }
+
+    /* ====== Cards ====== */
+    .cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .card {
+      background: #fff;
+      flex: 1 1 200px;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+      transition: transform 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      color: #333;
+    }
+
+    .card p {
+      color: #666;
+      font-size: 14px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #4a90e2;
+      color: #fff;
+      padding: 10px 20px;
+      margin-top: 15px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    .btn:hover {
+      background: #0073e6;
+      transform: scale(1.05);
+    }
+
+    /* ====== Moving Icon ====== */
+    #movingIcon {
+      position: absolute;
+      top: 50px;
+      left: 0;
+      font-size: 40px;
+      color: #e74c3c;
+      transition: left 0.05s linear;
+      z-index: 100;
+    }
+
+    /* ====== Responsive ====== */
+    @media (max-width: 900px) {
+      nav {
+        width: 60px;
+      }
+      nav a span {
+        display: none;
+      }
+      main {
+        padding: 20px;
+      }
+      .cards {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo"><i class="fas fa-shield-alt"></i> Disaster Safety LMS</div>
+    <div class="profile">
+      <img src="https://i.pravatar.cc/35" alt="Profile">
+      <span>John Doe <i class="fas fa-caret-down"></i></span>
+    </div>
+  </header>
+
+  <div class="container">
+    <nav>
+      <a href="Student_Dashboard.html"><i class="fas fa-home"></i> <span>Dashboard</span></a>
+      <a href="Quizzes.html"><i class="fas fa-pen"></i> <span>Quizzes</span></a>
+      <a href="Virtual Drills.html"><i class="fas fa-bolt"></i> <span>Virtual Drills</span></a>
+      <a href="Learning Materials.html"><i class="fas fa-book"></i> <span>Learning Materials</span></a>
+      <a href="My Badges.html"><i class="fas fa-medal"></i> <span>My Badges</span></a>
+      <a href="Performance Report.html"><i class="fas fa-chart-line"></i> <span>Performance Report</span></a>
+      <a href="#"><i class="fas fa-sign-out-alt"></i> <span>Logout</span></a>
+    </nav>
+
+    <main>
+      <h2>Welcome, John!</h2>
+
+
+      <div class="cards">
+        <div class="card">
+          <h3>Completed Quizzes</h3>
+          <p>5 out of 10 quizzes completed</p>
+          <a href="#" class="btn">Start Quiz</a>
+        </div>
+        <div class="card">
+          <h3>Upcoming Drills</h3>
+          <p>Earthquake drill scheduled tomorrow</p>
+          <a href="#" class="btn">Join Drill</a>
+        </div>
+        <div class="card">
+          <h3>Badges Earned</h3>
+          <p>3 badges unlocked</p>
+          <a href="#" class="btn">View Badges</a>
+        </div>
+        <div class="card">
+          <h3>Learning Materials</h3>
+          <p>Access guides, videos, and PDFs</p>
+          <a href="#" class="btn">View Materials</a>
+        </div>
+      </div>
+    </main>
+  </div>
+
+ 
+
+</body>
+</html>

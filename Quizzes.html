@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz Page</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f9f9f9;
+      padding: 20px;
+      text-align: center;
+    }
+    h1 {
+      color: #333;
+    }
+    .quiz-container {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      max-width: 600px;
+      margin: auto;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 10px;
+      border: none;
+      border-radius: 8px;
+      background: #4CAF50;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    .question {
+      text-align: left;
+      margin: 15px 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>Quiz Game</h1>
+  <div class="quiz-container">
+    <h2>Select Level</h2>
+    <button onclick="startQuiz('easy')">Easy</button>
+    <button onclick="startQuiz('medium')">Medium</button>
+    <button onclick="startQuiz('hard')">Hard</button>
+
+    <div id="quiz"></div>
+    <button id="submitBtn" style="display:none;" onclick="submitQuiz()">Submit</button>
+    <p id="result"></p>
+  </div>
+
+  <script>
+    const questions = {
+      easy: [
+        { q: "Where should heavy or large objects be placed in the home to reduce earthquake risk?", 
+        options: ["On top shelves","Near windows","On lower shelve","On beds"], answer: "3" },
+        { q: "What should you do with overhead lighting fixtures before an earthquake?", options: ["1","2","3"], answer: "2" },
+        { q: "What should you do with overhead lighting fixtures before an earthquake?", options: ["Remove them", "Paint them", "Anchor them to the ceiling ","Cover them with plastic"], answer: "2" },
+        { q: "5 - 3 = ?", options: ["1","2","3"], answer: "2" },
+        { q: "5 - 3 = ?", options: ["1","2","3"], answer: "2" },
+        { q: "5 - 3 = ?", options: ["1","2","3"], answer: "2" },
+         { q: "5 - 3 = ?", options: ["1","2","3"], answer: "2" },
+    
+    
+      ],
+      medium: [
+        { q: "12 / 4 = ?", options: ["2","3","4"], answer: "3" },
+        { q: "3 × 6 = ?", options: ["18","12","15"], answer: "18" }
+      ],
+      hard: [
+        { q: "Square root of 81?", options: ["7","9","8"], answer: "9" },
+        { q: "15 × 15 = ?", options: ["200","215","225"], answer: "225" }
+      ]
+    };
+
+    let currentQuestions = [];
+    let currentLevel = "";
+
+    function startQuiz(level) {
+      currentLevel = level;
+      currentQuestions = questions[level];
+      const quizDiv = document.getElementById("quiz");
+      quizDiv.innerHTML = "";
+      currentQuestions.forEach((item, index) => {
+        let qHTML = `<div class='question'>
+          <p>${index+1}. ${item.q}</p>`;
+        item.options.forEach(opt => {
+          qHTML += `<label><input type="radio" name="q${index}" value="${opt}"> ${opt}</label><br>`;
+        });
+        qHTML += "</div>";
+        quizDiv.innerHTML += qHTML;
+      });
+      document.getElementById("submitBtn").style.display = "inline-block";
+    }
+
+    function submitQuiz() {
+      let score = 0;
+      currentQuestions.forEach((item, index) => {
+        const selected = document.querySelector(`input[name="q${index}"]:checked`);
+        if (selected && selected.value === item.answer) {
+          score++;
+        }
+      });
+
+      const percentage = (score / currentQuestions.length) * 100;
+      document.getElementById("result").innerText = 
+        `You scored ${score} / ${currentQuestions.length} (${percentage.toFixed(2)}%)`;
+
+      // Save performance in localStorage
+      localStorage.setItem("lastScore", percentage.toFixed(2));
+      localStorage.setItem("lastLevel", currentLevel);
+
+      // Redirect to badges page after 2 seconds
+      setTimeout(() => {
+        window.location.href = "My Badges.html";
+      }, 2000);
+    }
+  </script>
+</body>
+</html>
